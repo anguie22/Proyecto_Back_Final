@@ -2,6 +2,7 @@ package com.example.Ecomerse_Uribe.modelos;
 
 
 import com.example.Ecomerse_Uribe.ayudas.CategoriaProducto;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -32,6 +33,12 @@ public class Producto {
 
     @Column(name = "aplicaDescuento", nullable = false)
     private boolean aplicaDescuento;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "fk_pedido", referencedColumnName = "id")
+    @JsonBackReference(value = "relacionpedidoproducto")
+    private Pedido pedido;
+
 
     public Producto() {
     }

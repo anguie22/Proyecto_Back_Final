@@ -2,8 +2,11 @@ package com.example.Ecomerse_Uribe.modelos;
 
 
 import com.example.Ecomerse_Uribe.ayudas.Departamentos;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
-;
+;import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "clientes")
 public class Cliente {
@@ -26,6 +29,11 @@ public class Cliente {
 
     @Column(name = "ciudad", nullable = false, length = 50)
     private String ciudad;
+
+    @OneToMany(mappedBy = "cliente", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference(value = "relacioncliente-pedido")
+    private List<Pedido> pedidos = new ArrayList<>();
+
 
     public Cliente() {
 

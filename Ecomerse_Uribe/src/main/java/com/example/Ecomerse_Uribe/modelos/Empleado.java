@@ -2,6 +2,7 @@ package com.example.Ecomerse_Uribe.modelos;
 
 import com.example.Ecomerse_Uribe.ayudas.Cargos;
 import com.example.Ecomerse_Uribe.ayudas.Sedes;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 @Entity
@@ -22,6 +23,12 @@ public class Empleado {
     @Enumerated(EnumType.STRING)
     @Column(name = "sedes", nullable = false, unique = false)
     private Sedes sedes;
+
+    @OneToOne
+    @JoinColumn(name = "fk_usuario", referencedColumnName = "id")
+    @JsonManagedReference(value = "relacionempleadousuario")
+    private Usuario usuario;
+
 
     public Empleado() {
     }

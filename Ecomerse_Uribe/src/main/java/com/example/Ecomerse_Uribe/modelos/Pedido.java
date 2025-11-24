@@ -1,9 +1,13 @@
 package com.example.Ecomerse_Uribe.modelos;
 
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name="pedidos")
@@ -24,6 +28,17 @@ import java.time.LocalDate;
 
     @Column(name = "costoEnvio", nullable = false)
     private Integer costoEnvio;
+
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "fk_cliente", referencedColumnName = "id")
+    @JsonBackReference(value = "relacioncliente-pedido")
+    private Cliente cliente;
+
+    @OneToMany(mappedBy = "pedido", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference(value = "relacionpedidoproducto")
+    private List<Producto> productos = new ArrayList<>();
+
 
 
     public Pedido() {

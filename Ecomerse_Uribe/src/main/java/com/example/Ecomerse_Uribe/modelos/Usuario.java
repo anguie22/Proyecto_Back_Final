@@ -2,6 +2,7 @@ package com.example.Ecomerse_Uribe.modelos;
 
 import com.example.Ecomerse_Uribe.ayudas.EstadosUsuario;
 import com.example.Ecomerse_Uribe.ayudas.TipoDocumento;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -29,6 +30,12 @@ public class Usuario {
     private TipoDocumento tipoDocumento;
     @Column(name="documento",nullable = false, unique = true, length = 12)
     private String documento;
+
+
+    //Creando una relacion de 1 a 1 con Empleado
+    @OneToOne(mappedBy = "usuario")
+    @JsonBackReference(value = "relacionempleadousuario")
+    private Empleado empleado;
 
     public Usuario() {
     }
